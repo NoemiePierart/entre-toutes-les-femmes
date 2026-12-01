@@ -47,3 +47,31 @@ fr:
       - jeu.
       - ven.
       - sam.
+  # Form errors (admin forms: article, password)
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "est obligatoire"
+      taken: "existe déjà"
+      invalid: "n'est pas valide"
+      confirmation: "ne correspond pas"
+      too_short:
+        one: "est trop court (1 caractère minimum)"
+        other: "est trop court (%{count} caractères minimum)"
+      too_long:
+        one: "est trop long (1 caractère maximum)"
+        other: "est trop long (%{count} caractères maximum)"
+      required: "doit exister"
+  activerecord:
+    attributes:
+      user:
+        email: "L'adresse e-mail"
+        password: "Le mot de passe"
+        password_confirmation: "La confirmation du mot de passe"
+        current_password: "Le mot de passe actuel"
+        reset_password_token: "Le lien de changement de mot de passe"
+      post:
+        title: "Le titre"
+        theme: "La rubrique"
+        newsletter: "La lettre"
+        content: "Le contenu"

@@ -1,0 +1,42 @@
+# Messages of the sign-in and password pages, and subjects of their e-mails.
+# Sign-up, confirmation and unlocking are not used by the site.
+
+fr:
+  devise:
+    failure:
+      already_authenticated: "Vous êtes déjà connectée."
+      inactive: "Ce compte n'est pas encore activé."
+      invalid: "Adresse e-mail ou mot de passe incorrect."
+      locked: "Ce compte est verrouillé."
+      last_attempt: "Il vous reste une tentative avant le verrouillage du compte."
+      not_found_in_database: "Adresse e-mail ou mot de passe incorrect."
+      timeout: "Votre session a expiré. Veuillez vous reconnecter."
+      unauthenticated: "Veuillez vous connecter pour continuer."
+      unconfirmed: "Veuillez confirmer votre adresse e-mail pour continuer."
+    mailer:
+      reset_password_instructions:
+        subject: "Changer votre mot de passe"
+      email_changed:
+        subject: "Votre adresse e-mail a été modifiée"
+      password_change:
+        subject: "Votre mot de passe a été modifié"
+    passwords:
+      no_token: "Cette page n'est accessible qu'à partir du lien reçu par e-mail. Vérifiez que vous avez bien utilisé le lien complet."
+      send_instructions: "Vous allez recevoir dans quelques minutes un e-mail pour changer votre mot de passe."
+      send_paranoid_instructions: "Si cette adresse est connue, vous allez recevoir dans quelques minutes un e-mail pour changer votre mot de passe."
+      updated: "Votre mot de passe a été modifié. Vous êtes connectée."
+      updated_not_active: "Votre mot de passe a été modifié."
+    registrations:
+      updated: "Votre compte a été mis à jour."
+      updated_but_not_signed_in: "Votre compte a été mis à jour. Votre mot de passe ayant changé, veuillez vous reconnecter."
+    sessions:
+      signed_in: "Connexion réussie."
+      signed_out: "Vous êtes déconnectée."
+      already_signed_out: "Vous êtes déconnectée."
+  errors:
+    messages:
+      expired: "a expiré, veuillez en demander un nouveau"
+      not_found: "introuvable"
+      not_saved:
+        one: "Une erreur a empêché l'enregistrement :"
+        other: "%{count} erreurs ont empêché l'enregistrement :"

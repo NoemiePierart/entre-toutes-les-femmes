@@ -1,6 +1,12 @@
 Rails.application.routes.draw do
+  # www.… sends visitors to the main address, keeping the page they asked for
+  constraints(host: "www.entretouteslesfemmes.fr") do
+    match "(*path)", via: :all, format: false,
+      to: redirect { |_params, request| "https://entretouteslesfemmes.fr#{request.fullpath}" }
+  end
+
   # No public sign-up: the only account is the admin's. Editing it stays possible.
-  devise_for :users, skip: :registrations, controllers: { sessions: "users/sessions" }
+  devise_for :users, skip: :registrations, controllers: { sessions: "users/sessions", passwords: "users/passwords" }
   devise_scope :user do
     get "users/edit", to: "devise/registrations#edit", as: :edit_user_registration
     match "users", to: "devise/registrations#update", via: %i[patch put], as: :user_registration

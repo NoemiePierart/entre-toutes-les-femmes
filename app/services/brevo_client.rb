@@ -30,6 +30,11 @@ class BrevoClient
     post("/contacts", { email: email, listIds: [ list_id ], updateEnabled: true })
   end
 
+  # One e-mail sent by the site itself (password reset), not a campaign
+  def send_email(payload)
+    post("/smtp/email", payload)
+  end
+
   def lists
     get("/contacts/lists?limit=50")["lists"] || []
   end

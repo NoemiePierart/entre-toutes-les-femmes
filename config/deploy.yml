@@ -22,7 +22,10 @@ servers:
 #
 proxy:
   ssl: true
-  host: entretouteslesfemmes.fr
+  # www gets its own certificate; the app then redirects it to the main address
+  hosts:
+    - entretouteslesfemmes.fr
+    - www.entretouteslesfemmes.fr
 
 # Where you keep your container images.
 registry:
