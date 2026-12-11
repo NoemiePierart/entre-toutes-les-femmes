@@ -11,7 +11,9 @@ CI.run do
 
   step "Tests: Rails", "bin/rails test"
   step "Tests: System", "bin/rails test:system"
-  step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant"
+  # Empties the test database afterwards: the seeded theme images point to files
+  # the next Setup deletes, which would break the next run's tests
+  step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant && env RAILS_ENV=test bin/rails db:truncate_all"
 
   # Optional: set a green GitHub commit status to unblock PR merge.
   # Requires the `gh` CLI and `gh extension install basecamp/gh-signoff`.
