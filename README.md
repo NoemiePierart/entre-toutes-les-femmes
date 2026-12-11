@@ -112,7 +112,14 @@ Restaurer une sauvegarde : `pg_restore --clean --no-owner -d entre_toutes_les_fe
 
 ## Compte administrateur
 
-Il n'existe qu'un compte, celui de la cliente, et l'inscription est fermée. Elle peut réinitialiser son mot de passe elle-même (« Mot de passe oublié », lien valable 1 h). Pour créer ou réparer un compte, passer par la console : `bin/kamal console`.
+Il n'existe qu'un compte, celui de la cliente, et l'inscription est fermée. Le site n'a pas de page « Mon compte » : on ne peut pas y changer l'adresse e-mail ni le mot de passe. Ces changements se font en console :
+
+```ruby
+# bin/kamal console
+User.find_by!(admin: true).update!(password: "…", password_confirmation: "…")
+```
+
+La cliente reçoit alors un e-mail l'informant du changement. La réinitialisation par « Mot de passe oublié » reste ouverte (lien valable 1 h).
 
 ## Serveur
 

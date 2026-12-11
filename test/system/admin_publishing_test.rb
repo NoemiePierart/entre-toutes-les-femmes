@@ -24,15 +24,4 @@ class AdminPublishingTest < ApplicationSystemTestCase
     assert_selector "h1", text: "Le silence de l'Avent"
     assert_text "Attendre, c'est déjà recevoir."
   end
-
-  test "the admin reaches the account page to change the password" do
-    visit new_user_session_path
-    fill_in "Adresse e-mail", with: "admin@example.com"
-    fill_in "Mot de passe", with: "password123"
-    click_on "Se connecter"
-
-    click_on "Mon compte"
-
-    assert_selector "h2", text: "Modifier mon compte"
-  end
 end

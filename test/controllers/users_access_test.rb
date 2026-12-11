@@ -1,8 +1,20 @@
 require "test_helper"
 
 class UsersAccessTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   test "public sign-up is closed" do
     get "/users/sign_up"
+    assert_response :not_found
+  end
+
+  test "there is no account page to change the e-mail or password, even signed in" do
+    sign_in User.create!(email: "admin@example.com", password: "password123", admin: true)
+
+    get "/users/edit"
+    assert_response :not_found
+
+    patch "/users", params: { user: { password: "un-autre-mot-de-passe", current_password: "password123" } }
     assert_response :not_found
   end
 
