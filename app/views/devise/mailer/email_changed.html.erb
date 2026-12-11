@@ -1,7 +1,0 @@
-<p>Bonjour,</p>
-
-<% if @resource.try(:unconfirmed_email?) %>
-  <p>L'adresse e-mail de votre compte Entre toutes les femmes va être remplacée par <%= @resource.unconfirmed_email %>.</p>
-<% else %>
-  <p>L'adresse e-mail de votre compte Entre toutes les femmes est désormais <%= @resource.email %>.</p>
-<% end %>

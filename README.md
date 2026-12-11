@@ -68,7 +68,7 @@ Les valeurs se trouvent uniquement dans `.env` et `config/master.key`, tous deux
 | `RAILS_MASTER_KEY` | `config/master.key` |
 | `DATABASE_URL` | base de production |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | stockage des images |
-| `BREVO_API_KEY` | API Brevo : abonnements, envoi des e-mails du site, import des lettres |
+| `BREVO_API_KEY` | API Brevo : abonnements, import des lettres |
 | `BREVO_LIST_ID` | liste où sont inscrites les nouvelles abonnées (actuellement 2) |
 | `BREVO_WEBHOOK_SECRET` | jeton attendu par `/webhooks/brevo` |
 | `ANTHROPIC_API_KEY` | génération des titres d'articles à l'import |
@@ -80,7 +80,7 @@ Après avoir changé une valeur dans `.env` : `bin/kamal env push` puis `bin/kam
 Le site parle à Brevo uniquement par son API, avec `BREVO_API_KEY`.
 
 - **Inscription à la lettre** : le formulaire du site ajoute l'adresse à la liste `BREVO_LIST_ID` (`SubscriptionsController`, limité en nombre de tentatives).
-- **E-mails du site** (mot de passe oublié, changement de mot de passe) : envoyés par l'API transactionnelle (`lib/brevo_mail_delivery.rb`), depuis `bonjour@entretouteslesfemmes.fr`.
+- **E-mails du site** : il n'y en a plus. L'envoi par l'API transactionnelle (`lib/brevo_mail_delivery.rb`, expéditeur `bonjour@entretouteslesfemmes.fr`) reste configuré, au cas où il en faudrait un jour.
 - **Import des lettres** : quand une campagne est envoyée, Brevo appelle `POST /webhooks/brevo?token=…`. Le site lance alors `BrevoSyncJob`, qui récupère le HTML de la campagne, crée la lettre et ses articles, récupère les vignettes et génère les titres avec Claude. Seules les campagnes dont le nom contient « Lettre N » sont importées, et une lettre déjà présente n'est pas réimportée. La lettre 60 est volontairement ignorée (`SKIP_LETTERS`).
 
 ⚠️ **Le compte Brevo filtre les adresses IP.** Seule l'IP du serveur (`51.75.71.151`) est autorisée à utiliser la clé. Un appel depuis un autre poste est refusé : lancer les vérifications et les tâches depuis le serveur avec `bin/kamal app exec`. Autoriser une nouvelle IP demande un code envoyé à la titulaire du compte Brevo.
@@ -112,14 +112,14 @@ Restaurer une sauvegarde : `pg_restore --clean --no-owner -d entre_toutes_les_fe
 
 ## Compte administrateur
 
-Il n'existe qu'un compte, celui de la cliente, et l'inscription est fermée. Le site n'a pas de page « Mon compte » : on ne peut pas y changer l'adresse e-mail ni le mot de passe. Ces changements se font en console :
+Il n'existe qu'un compte, celui de la cliente. Le site ne permet que de se connecter et de se déconnecter : pas d'inscription, pas de page « Mon compte », pas de « Mot de passe oublié ». Changer l'adresse e-mail ou le mot de passe, y compris quand la cliente l'a oublié, se fait en console :
 
 ```ruby
 # bin/kamal console
 User.find_by!(admin: true).update!(password: "…", password_confirmation: "…")
 ```
 
-La cliente reçoit alors un e-mail l'informant du changement. La réinitialisation par « Mot de passe oublié » reste ouverte (lien valable 1 h).
+Aucun e-mail n'est envoyé : communiquer le nouveau mot de passe à la cliente de vive voix ou par un canal sûr. Les colonnes `reset_password_token` et `reset_password_sent_at` de la table `users` ne servent plus.
 
 ## Serveur
 

@@ -69,7 +69,6 @@ fr:
         password: "Le mot de passe"
         password_confirmation: "La confirmation du mot de passe"
         current_password: "Le mot de passe actuel"
-        reset_password_token: "Le lien de changement de mot de passe"
       post:
         title: "Le titre"
         theme: "La rubrique"

@@ -5,9 +5,9 @@ Rails.application.routes.draw do
       to: redirect { |_params, request| "https://entretouteslesfemmes.fr#{request.fullpath}" }
   end
 
-  # No sign-up and no account page: the only account is the admin's, and its e-mail
-  # or password changes go through the console (bin/kamal console)
-  devise_for :users, skip: :registrations, controllers: { sessions: "users/sessions", passwords: "users/passwords" }
+  # Sign-in only: the only account is the admin's, and its e-mail or password
+  # changes go through the console (bin/kamal console)
+  devise_for :users, controllers: { sessions: "users/sessions" }
   get "admin", to: redirect("/users/sign_in"), as: :admin_login
   resources :newsletters, only: [ :index, :show ], path: "lettres"
   get "themes/qui-suis-je", to: redirect("/themes/mystere-feminin")
