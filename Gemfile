@@ -44,7 +44,7 @@ gem "image_processing", "~> 2.3"
 gem "ruby-vips"
 gem "cloudinary"
 
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.8"
 gem "sprockets-rails"
 gem "bootstrap", "~> 5.3"
 gem "devise"
